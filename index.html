@@ -1,0 +1,74 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 20 Años - Arianis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fce4ec; font-family: 'Montserrat', sans-serif; color: #880e4f; }
+        .neon-text { font-family: 'Dancing Script', cursive; text-shadow: 0 0 10px #fff, 0 0 20px #ff80ab; }
+        .card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border-radius: 2rem; border: 1px solid #f8bbd0; }
+        .balloons { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.4; }
+    </style>
+</head>
+<body class="p-4 flex flex-col items-center min-h-screen">
+    <div class="balloons bg-[url('https://www.transparenttextures.com/patterns/puffy-puffs.png')]"></div>
+    
+    <div class="max-w-md w-full text-center space-y-8 mt-10">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-light tracking-widest text-pink-400">HAPPY BIRTHDAY</h2>
+            <h1 class="text-7xl neon-text text-pink-600 py-4">Arianis</h1>
+            <div class="inline-block bg-white px-6 py-2 rounded-2xl shadow-lg border-2 border-pink-100 font-bold text-3xl text-pink-500">20</div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 card p-6 shadow-xl">
+            <div><span id="days" class="text-2xl font-bold text-pink-600">00</span><p class="text-[9px] uppercase text-pink-300">Días</p></div>
+            <div><span id="hours" class="text-2xl font-bold text-pink-600">00</span><p class="text-[9px] uppercase text-pink-300">Hrs</p></div>
+            <div><span id="mins" class="text-2xl font-bold text-pink-600">00</span><p class="text-[9px] uppercase text-pink-300">Min</p></div>
+            <div><span id="secs" class="text-2xl font-bold text-pink-600">00</span><p class="text-[9px] uppercase text-pink-300">Seg</p></div>
+        </div>
+
+        <div class="space-y-4 text-left">
+            <div class="card p-4 flex items-center gap-4 shadow-sm">
+                <span class="text-2xl">📅</span>
+                <div><p class="text-[10px] font-bold text-pink-300 uppercase">Día</p><p class="font-semibold">23 de Mayo</p></div>
+            </div>
+            <div class="card p-4 flex items-center gap-4 shadow-sm">
+                <span class="text-2xl">⏰</span>
+                <div><p class="text-[10px] font-bold text-pink-300 uppercase">Hora</p><p class="font-semibold">8:00 PM</p></div>
+            </div>
+            <div class="card p-4 flex items-center gap-4 shadow-sm">
+                <span class="text-2xl">📍</span>
+                <div><p class="text-[10px] font-bold text-pink-300 uppercase">Lugar</p><p class="font-semibold">Mi Residencia</p></div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-pink-400 to-rose-500 p-8 rounded-[2.5rem] text-white shadow-xl">
+            <h3 class="text-xl font-bold mb-2">🎁 Opción de Regalo</h3>
+            <p class="text-sm opacity-90 mb-4 text-center">Tu presencia es el mejor regalo, pero si deseas tener un detalle conmigo, será bienvenido.</p>
+            <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Lluvia de Sobres</span>
+        </div>
+    </div>
+
+    <script>
+        function clock() {
+            const end = new Date('May 23, 2026 20:00:00').getTime();
+            const now = new Date().getTime();
+            const d = end - now;
+            if (d > 0) {
+                document.getElementById('days').innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById('mins').innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                document.getElementById('secs').innerText = Math.floor((d % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            }
+        }
+        setInterval(clock, 1000); clock();
+    </script>
+</body>
+</html>
+
+
+```
